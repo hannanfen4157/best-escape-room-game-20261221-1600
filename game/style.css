@@ -1,0 +1,41 @@
+/* The Cartographer's Vault — page shell. The room itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #10151d radial-gradient(1200px 700px at 50% 30%, #22304a 0%, #10151d 62%);
+  color: #d8e2f0;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+canvas#room {
+  width: min(1280px, 98vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 3px solid #3a2c1c;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 6px #1b2434;
+  background: #1c2735;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* Screenshot poses (?shot=…) render the canvas edge-to-edge at 1280×720. */
+body.shot #stage { padding: 0; gap: 0; min-height: 0; }
+body.shot canvas#room { width: 1280px; border: 0; border-radius: 0; box-shadow: none; }
+body.shot #fallback { display: none; }
+#fallback {
+  max-width: 1280px;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #93a5bd;
+}
